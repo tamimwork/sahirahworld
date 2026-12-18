@@ -1,0 +1,334 @@
+/* SAHIRAH — Coming soon (opening 1 January 2027)
+   Brand: maroon + antique gold, Cormorant Garamond + Poppins, arch frame. */
+
+:root {
+  --garnet: #2f0510;
+  --maroon: #5a0a1a;
+  --wine: #7a1230;
+  --gold: #c9a25b;
+  --champagne: #e3c98f;
+  --cream: #fbf3e6;
+  --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cream);
+  background: var(--maroon);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Page frame ---------- */
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.25rem, 4vh, 2.25rem) 1.25rem 1.25rem;
+  background:
+    radial-gradient(120% 70% at 50% -5%, var(--wine) 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgba(201, 162, 91, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, var(--maroon) 0%, var(--garnet) 100%);
+}
+
+/* Botanical sprigs in the corners */
+.sprig {
+  position: absolute;
+  width: clamp(5.5rem, 17vw, 11rem);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.sprig--tl { top: 0; left: 0; transform: scaleX(-1) rotate(0deg); }
+.sprig--br { right: 0; bottom: 0; transform: scaleY(-1) rotate(0deg); }
+
+/* ---------- Brand mark ---------- */
+.brand { position: relative; z-index: 1; }
+.brand svg { display: block; width: clamp(10.5rem, 46vw, 14rem); height: auto; }
+
+/* ---------- Stage ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+/* The arch is the one memorable thing on the page */
+.arch {
+  position: relative;
+  width: min(100%, 27rem);
+  padding: 27% clamp(1rem, 5vw, 2rem) clamp(1.6rem, 5vw, 2.4rem);
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, rgba(201, 162, 91, 0.1) 0%, rgba(201, 162, 91, 0.02) 100%);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 0.65rem 0.65rem 0;
+  border: 1px dashed rgba(227, 201, 143, 0.45);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+.arch::after {
+  /* gold base line closes the arch */
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  right: -0.75rem;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 11vw, 3.8rem);
+  line-height: 1;
+  text-wrap: balance;
+  letter-spacing: 0.01em;
+  color: var(--champagne);
+}
+
+.divider {
+  display: block;
+  width: 9rem;
+  max-width: 60%;
+  height: 1.4rem;
+  margin: 0.9rem auto 0.7rem;
+}
+
+.opens {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 5vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--cream);
+}
+.opens time { color: var(--champagne); font-weight: 700; }
+
+/* ---------- Countdown ---------- */
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(201, 162, 91, 0.35);
+}
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding-inline: 0.25rem;
+}
+.unit + .unit { border-left: 1px solid rgba(201, 162, 91, 0.3); }
+.num {
+  min-width: 2ch;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 9vw, 3.2rem);
+  line-height: 1;
+  color: var(--champagne);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+.lab {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: rgba(251, 243, 230, 0.75);
+}
+
+/* ---------- Copy + button ---------- */
+.lead {
+  max-width: 24rem;
+  margin: 1.9rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 4.4vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--cream);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d9b872 0%, var(--gold) 100%);
+  color: #3a0510;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.btn svg { flex: none; width: 1.15rem; height: 1.15rem; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.note {
+  max-width: 22rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(251, 243, 230, 0.7);
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-top: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(251, 243, 230, 0.6);
+}
+.foot span { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--champagne); }
+
+/* ---------- Opening-day state ---------- */
+.is-live .count, .is-live .divider { display: none; }
+.is-live .opens { margin-top: 1rem; }
+
+/* ---------- One page-load sequence ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .brand { animation: rise 0.8s ease both; }
+  .arch  { animation: rise 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .lead  { animation: rise 0.8s 0.55s ease both; }
+  .btn   { animation: rise 0.8s 0.7s ease both; }
+  .note  { animation: rise 0.8s 0.85s ease both; }
+  .foot  { animation: rise 0.8s 1s ease both; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .sprig { width: 4.25rem; opacity: 0.45; }
+}
+@media (max-width: 380px) {
+  .arch { padding-inline: 0.75rem; }
+  .lab { font-size: 0.72rem; letter-spacing: 0.02em; }
+  .btn { width: 100%; padding-inline: 1rem; }
+}
+
+/* Short, wide screens (laptops): tighten vertical rhythm so the page fits */
+@media (min-width: 700px) and (max-height: 940px) {
+  .page { padding-top: 1rem; }
+  .stage { padding-block: 0.5rem; }
+  .arch { width: min(100%, 23rem); }
+  .lead { margin-top: 1.25rem; }
+  .btn { margin-top: 1rem; }
+  .note { margin-top: 0.7rem; }
+}
+
+/* ---------- Highlighted "Coming soon" ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  margin: 0 0 0.9rem; padding: 0.35rem 1rem;
+  border: 1px solid var(--gold); border-radius: 999px;
+  background: rgba(201, 162, 91, 0.14);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--champagne);
+}
+.eyebrow .dot {
+  width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: var(--champagne); box-shadow: 0 0 0 0 rgba(227, 201, 143, 0.7);
+}
+h1 {
+  font-size: clamp(3rem, 13vw, 4.6rem);
+  font-weight: 700;
+  background: linear-gradient(100deg, #b8893a 0%, #f6e3b0 30%, #c9a25b 50%, #f6e3b0 70%, #b8893a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--champagne);
+  filter: drop-shadow(0 2px 14px rgba(201, 162, 91, 0.35));
+}
+
+/* ---------- Social icons + contact ---------- */
+.follow {
+  margin: 1.9rem 0 0; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase; color: rgba(251, 243, 230, 0.75);
+}
+.social { display: flex; justify-content: center; gap: clamp(1rem, 5vw, 1.6rem); margin-top: 1rem; }
+.ico {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--cream); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.04em;
+}
+.ico svg {
+  box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.95rem;
+  border: 1px solid var(--gold); border-radius: 50%;
+  background: rgba(201, 162, 91, 0.1); color: var(--champagne);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.ico:hover svg, .ico:focus-visible svg {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, #e3c98f, var(--gold)); color: #3a0510;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.7);
+}
+.ico:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 0.75rem; }
+
+.contact {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.4rem;
+}
+.contact a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--cream); text-decoration: none; font-size: 0.88rem;
+  padding: 0.3rem 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+}
+.contact a:hover { color: var(--champagne); border-color: var(--gold); }
+.contact svg { width: 1.05rem; height: 1.05rem; color: var(--gold); flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: rise 1s 0.3s ease both, shimmer 6s 1.5s linear infinite; }
+  @keyframes shimmer { to { background-position: -220% 0; } }
+  .eyebrow .dot { animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 0.6rem rgba(227, 201, 143, 0); } 100% { box-shadow: 0 0 0 0 rgba(227, 201, 143, 0); } }
+  .follow  { animation: rise 0.8s 0.6s ease both; }
+  .social  { animation: rise 0.8s 0.75s ease both; }
+  .contact { animation: rise 0.8s 0.9s ease both; }
+}
+@media (min-width: 700px) and (max-height: 940px) {
+  .follow { margin-top: 1.1rem; }
+  .contact { margin-top: 1rem; }
+}
